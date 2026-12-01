@@ -44,10 +44,10 @@
 <style id="xm-css">
 #xm{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;background:rgba(35,0,5,.62);opacity:0;transition:opacity .5s;overflow:hidden;line-height:normal}
 #xm.on{display:flex}#xm.vis{opacity:1}
-.xm-w{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;will-change:transform}
+.xm-w{position:relative;padding-top:115px;display:flex;flex-direction:column;align-items:center;gap:12px;will-change:transform}
 .xm-card{position:relative;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55);background:#fff;line-height:0}
 .xm-card picture,.xm-card img{display:block;border-radius:14px}
-.xm-card img{width:auto;height:auto;max-width:92vw;max-height:calc(100vh - 140px)}
+.xm-card img{width:auto;height:auto;max-width:92vw;max-height:calc(100vh - 250px)}
 .xm-hot{position:absolute;border-radius:999px;display:block}
 .xm-hot.m{display:none}
 @media(max-width:760px){.xm-hot.d{display:none}.xm-hot.m{display:block}}
@@ -56,7 +56,7 @@
 @keyframes xmp{50%{transform:scale(1.05)}}
 .xm-bar{width:100%;max-width:240px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
 .xm-bar i{display:block;height:100%;width:100%;background:#ffd54a;transform-origin:left;transform:scaleX(0)}
-.xm-paw{position:absolute;left:50%;bottom:calc(100% - 62px);width:150px;height:130vh;margin-left:-75px;z-index:2;pointer-events:none;will-change:transform}
+.xm-paw{position:absolute;left:50%;bottom:calc(100% - 46px);width:110px;aspect-ratio:150/1200;margin-left:-55px;z-index:2;pointer-events:none;will-change:transform}
 .xm-paw svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:reduce){.xm-paw{display:none}}
 </style>
@@ -471,11 +471,11 @@ upd();
 <a class="xm-hot m xm-wa" href="#" target="_blank" rel="noopener" style="left:15%;top:84.5%;width:69.7%;height:11.4%" aria-label="Fazer pedido pelo WhatsApp"></a></div>
 <a class="xm-btn xm-wa" href="#" target="_blank" rel="noopener">💬 Quero saber mais sobre o Natal Pet</a>
 <div class="xm-bar"><i id="xmb"></i></div>
-<div class="xm-paw" id="xmp"><svg viewBox="0 0 150 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="xf" x1="0" x2="1"><stop offset="0" stop-color="#d9a76a"/><stop offset=".5" stop-color="#f0c88e"/><stop offset="1" stop-color="#d9a76a"/></linearGradient></defs>
-<path d="M32 0H118V560C118 600 136 625 136 668C136 735 112 780 75 780C38 780 14 735 14 668C14 625 32 600 32 560Z" fill="url(#xf)" stroke="#a9763a" stroke-width="3"/>
+<div class="xm-paw" id="xmp"><svg viewBox="0 0 150 1200" aria-hidden="true"><defs><linearGradient id="xf" x1="0" x2="1"><stop offset="0" stop-color="#d9a76a"/><stop offset=".5" stop-color="#f0c88e"/><stop offset="1" stop-color="#d9a76a"/></linearGradient></defs>
+<g transform="translate(0 400)"><path d="M32 -400H118V560C118 600 136 625 136 668C136 735 112 780 75 780C38 780 14 735 14 668C14 625 32 600 32 560Z" fill="url(#xf)" stroke="#a9763a" stroke-width="3"/>
 <g stroke="#b98445" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M44 120l8 14M70 90l8 14M98 140l-8 14M56 260l8 14M96 300l-8 14M64 420l8 14M92 470l-8 14M52 520l8 14"/></g>
 <g stroke="#a9763a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M45 700C46 730 46 752 48 768M75 690C75 725 75 758 75 776M105 700C104 730 104 752 102 768"/></g>
-<g fill="#fff6e8" stroke="#a9763a" stroke-width="2"><path d="M34 770c4 10 12 12 14 4c1-6-4-10-14-4zM68 778c4 8 12 8 14 0c1-6-6-9-14 0zM102 774c2 8 10 8 14-2c1-6-6-8-14 2z"/></g></svg></div>
+<g fill="#fff6e8" stroke="#a9763a" stroke-width="2"><path d="M34 770c4 10 12 12 14 4c1-6-4-10-14-4zM68 778c4 8 12 8 14 0c1-6-6-9-14 0zM102 774c2 8 10 8 14-2c1-6-6-8-14 2z"/></g></g></svg></div>
 </div></div>
 <script id="xm-js">
 (function(){
