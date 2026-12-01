@@ -56,6 +56,7 @@
 @keyframes xmp{50%{transform:scale(1.05)}}
 .xm-bar{width:100%;max-width:240px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
 .xm-bar i{display:block;height:100%;width:100%;background:#ffd54a;transform-origin:left;transform:scaleX(0)}
+.xm-snd{position:absolute;top:-14px;left:-14px;height:36px;padding:0 14px;border-radius:18px;border:0;background:#8b1a1a;color:#fff;font:600 13px/36px system-ui,Arial,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.4);z-index:3}
 #xmc{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 .xm-paw{position:absolute;left:50%;bottom:calc(100% - 161px);width:110px;aspect-ratio:150/1200;margin-left:-55px;z-index:2;pointer-events:none;will-change:transform}
 .xm-paw svg{width:100%;height:100%;display:block}
@@ -467,7 +468,7 @@ upd();
 })();
 </script>
 <div id="xm" role="dialog" aria-label="Natal Pet Kira" aria-hidden="true"><canvas id="xmc"></canvas><div class="xm-w" id="xmw">
-<div class="xm-card"><button class="xm-x" id="xmx" type="button" aria-label="Fechar">&times;</button><picture><source media="(max-width:760px)" srcset="assets/xmas-v.jpg" width="1122" height="1402"><img src="assets/xmas-h.jpg" alt="Natal Pet Kira: Panetone Pet R$ 13,00 e Kit de Natal R$ 26,90. Enviamos para todo o Brasil." width="1672" height="941"></picture>
+<div class="xm-card"><button class="xm-snd" id="xms" type="button" aria-label="Ligar ou desligar o som">🔇 Som</button><button class="xm-x" id="xmx" type="button" aria-label="Fechar">&times;</button><picture><source media="(max-width:760px)" srcset="assets/xmas-v.jpg" width="1122" height="1402"><img src="assets/xmas-h.jpg" alt="Natal Pet Kira: Panetone Pet R$ 13,00 e Kit de Natal R$ 26,90. Enviamos para todo o Brasil." width="1672" height="941"></picture>
 <a class="xm-hot d xm-wa" href="#" target="_blank" rel="noopener" style="left:29.3%;top:79.2%;width:40.7%;height:11.7%" aria-label="Fazer pedido pelo WhatsApp"></a>
 <a class="xm-hot m xm-wa" href="#" target="_blank" rel="noopener" style="left:15%;top:84.5%;width:69.7%;height:11.4%" aria-label="Fazer pedido pelo WhatsApp"></a></div>
 <a class="xm-btn xm-wa" href="#" target="_blank" rel="noopener">💬 Quero saber mais sobre o Natal Pet</a>
@@ -499,8 +500,19 @@ function tick(){if(!fxOn)return;cx.clearRect(0,0,cv.width,cv.height);for(var i=0
 function fxStart(){if(rm||!cx)return;size();var n=cv.width<700?50:110;ps=[];for(var i=0;i<n;i++)ps.push(mk(true));fxOn=true;raf=requestAnimationFrame(tick)}
 function fxStop(){fxOn=false;cancelAnimationFrame(raf);if(cx)cx.clearRect(0,0,cv.width,cv.height)}
 window.addEventListener('resize',function(){if(fxOn)size()});
+var ac=null,mg=null,muted=false,mTimer=0,btn=document.getElementById('xms');
+var N={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+var SONG=[['G4',3],['A4',1],['G4',2],['E4',6],['G4',3],['A4',1],['G4',2],['E4',6],['D5',3],['D5',1],['B4',2],['C5',6],['C5',3],['G4',3],['A4',3],['A4',1],['C5',2],['B4',3],['A4',1],['G4',2],['G4',3],['A4',1],['G4',2],['E4',6],['A4',3],['A4',1],['C5',2],['B4',3],['A4',1],['G4',2],['G4',3],['A4',1],['G4',2],['E4',6],['D5',3],['D5',1],['F5',2],['D5',3],['B4',3],['C5',6],['E5',6],['C5',3],['G4',3],['E4',3],['G4',2],['F4',1],['D4',6],['C4',9]];
+function lab(){if(!btn)return;btn.textContent=(ac&&ac.state==='running'&&!muted)?'🔊 Som':'🔇 Som'}
+function note(f,t,d,out){var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*3;var g2=ac.createGain();g2.gain.value=.12;o.connect(g);o2.connect(g2);g2.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d*1.9);g.connect(out);o.start(t);o2.start(t);o.stop(t+d*1.9+.1);o2.stop(t+d*1.9+.1)}
+function play(){if(!ac||mTimer==='x')return;var t=ac.currentTime+.15,u=.3,out=ac.createGain();out.gain.value=1;var dl=ac.createDelay(1);dl.delayTime.value=.34;var fb=ac.createGain();fb.gain.value=.3;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;out.connect(mg);out.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(mg);for(var i=0;i<SONG.length;i++){note(N[SONG[i][0]],t,SONG[i][1]*u,out);t+=SONG[i][1]*u}
+ mTimer=setTimeout(function(){if(!done)play()},(t-ac.currentTime+1.5)*1000)}
+function musicStart(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();mg=ac.createGain();mg.gain.value=muted?0:.16;mg.connect(ac.destination);play();ac.resume&&ac.resume().then(lab,lab);['pointerdown','keydown','touchstart','click'].forEach(function(ev){window.addEventListener(ev,unlock,true)});lab()}catch(e){}}
+function unlock(){if(ac&&ac.state!=='running'&&!muted)ac.resume().then(lab,lab);if(ac&&ac.state==='running')['pointerdown','keydown','touchstart','click'].forEach(function(ev){window.removeEventListener(ev,unlock,true)})}
+function musicStop(){mTimer='x';clearTimeout(mTimer);if(mg&&ac){try{mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setValueAtTime(mg.gain.value,ac.currentTime);mg.gain.linearRampToValueAtTime(0,ac.currentTime+.6);var a=ac;setTimeout(function(){try{a.close()}catch(e){}},900)}catch(e){}}}
+if(btn)btn.addEventListener('click',function(e){e.stopPropagation();if(!ac)return;if(ac.state!=='running'){muted=false;mg.gain.value=.16;ac.resume().then(lab,lab);return}muted=!muted;mg.gain.value=muted?0:.16;lab()});
 function T(f,ms){timers.push(setTimeout(f,ms))}
-function close(){if(done)return;done=true;fxStop();timers.forEach(clearTimeout);el.classList.remove('vis');setTimeout(function(){el.classList.remove('on');el.setAttribute('aria-hidden','true')},500)}
+function close(){if(done)return;done=true;fxStop();musicStop();timers.forEach(clearTimeout);el.classList.remove('vis');setTimeout(function(){el.classList.remove('on');el.setAttribute('aria-hidden','true')},500)}
 function leave(){
  if(done)return;
  if(!can||rm){close();return}
@@ -513,7 +525,7 @@ function leave(){
 }
 function start(){
  el.classList.add('on');el.setAttribute('aria-hidden','false');
- void el.offsetWidth;el.classList.add('vis');fxStart();
+ void el.offsetWidth;el.classList.add('vis');fxStart();musicStart();
  var H=window.innerHeight;
  if(!can||rm){T(leave,10000);if(bar&&can)bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:10000,fill:'forwards'});return}
  paw.animate([{transform:'translateY(0)'},{transform:'translateY(0)'}],{duration:1,fill:'forwards'});
