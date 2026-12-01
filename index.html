@@ -56,6 +56,7 @@
 @keyframes xmp{50%{transform:scale(1.05)}}
 .xm-bar{width:100%;max-width:240px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
 .xm-bar i{display:block;height:100%;width:100%;background:#ffd54a;transform-origin:left;transform:scaleX(0)}
+#xmc{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 .xm-paw{position:absolute;left:50%;bottom:calc(100% - 161px);width:110px;aspect-ratio:150/1200;margin-left:-55px;z-index:2;pointer-events:none;will-change:transform}
 .xm-paw svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:reduce){.xm-paw{display:none}}
@@ -465,7 +466,7 @@ io.observe(document.getElementById("topo2"));io.observe(document.getElementById(
 upd();
 })();
 </script>
-<div id="xm" role="dialog" aria-label="Natal Pet Kira" aria-hidden="true"><div class="xm-w" id="xmw">
+<div id="xm" role="dialog" aria-label="Natal Pet Kira" aria-hidden="true"><canvas id="xmc"></canvas><div class="xm-w" id="xmw">
 <div class="xm-card"><button class="xm-x" id="xmx" type="button" aria-label="Fechar">&times;</button><picture><source media="(max-width:760px)" srcset="assets/xmas-v.jpg" width="1122" height="1402"><img src="assets/xmas-h.jpg" alt="Natal Pet Kira: Panetone Pet R$ 13,00 e Kit de Natal R$ 26,90. Enviamos para todo o Brasil." width="1672" height="941"></picture>
 <a class="xm-hot d xm-wa" href="#" target="_blank" rel="noopener" style="left:29.3%;top:79.2%;width:40.7%;height:11.7%" aria-label="Fazer pedido pelo WhatsApp"></a>
 <a class="xm-hot m xm-wa" href="#" target="_blank" rel="noopener" style="left:15%;top:84.5%;width:69.7%;height:11.4%" aria-label="Fazer pedido pelo WhatsApp"></a></div>
@@ -487,8 +488,19 @@ var url='https://wa.me/5516991295907?text='+encodeURIComponent('Olá, vim pelo s
 [].forEach.call(el.querySelectorAll('.xm-wa'),function(a){a.href=url});
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var can=!!el.animate;
+var cv=document.getElementById('xmc'),cx=cv.getContext&&cv.getContext('2d'),ps=[],raf=0,fxOn=false;
+function star(c,x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,rr=i%2?r*.38:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill();c.restore()}
+function mk(init){var W=cv.width,H=cv.height,t=Math.random()<.45?0:1,k=W<700?.7:1;return{t:t,x:Math.random()*W,y:init?-Math.random()*H*1.2:-20,r:(t?2+Math.random()*3:6+Math.random()*9)*k,vy:(1.2+Math.random()*2.2)*(W<700?.8:1),vx:(Math.random()-.5)*.8,rot:Math.random()*6,vr:(Math.random()-.5)*.06,ph:Math.random()*6,c:t?['#fff6c8','#ffd54a','#ffffff','#ff9d9d'][Math.floor(Math.random()*4)]:['#ffd54a','#fff1a8','#ffc107'][Math.floor(Math.random()*3)]}}
+function size(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=innerWidth;cv.height=innerHeight}
+function tick(){if(!fxOn)return;cx.clearRect(0,0,cv.width,cv.height);for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.vy;p.x+=p.vx+Math.sin(p.ph+=.03)*.6;p.rot+=p.vr;if(p.y>cv.height+30){if(fxOn==='end'){ps.splice(i--,1);continue}ps[i]=p=mk(false)}
+ var tw=.65+.35*Math.sin(p.ph*2);cx.globalAlpha=tw;cx.shadowColor=p.c;cx.shadowBlur=p.t?10:14;cx.fillStyle=p.c;
+ if(p.t){cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}else star(cx,p.x,p.y,p.r,p.rot)}
+ cx.globalAlpha=1;raf=requestAnimationFrame(tick)}
+function fxStart(){if(rm||!cx)return;size();var n=cv.width<700?34:70;ps=[];for(var i=0;i<n;i++)ps.push(mk(true));fxOn=true;raf=requestAnimationFrame(tick)}
+function fxStop(){fxOn=false;cancelAnimationFrame(raf);if(cx)cx.clearRect(0,0,cv.width,cv.height)}
+window.addEventListener('resize',function(){if(fxOn)size()});
 function T(f,ms){timers.push(setTimeout(f,ms))}
-function close(){if(done)return;done=true;timers.forEach(clearTimeout);el.classList.remove('vis');setTimeout(function(){el.classList.remove('on');el.setAttribute('aria-hidden','true')},500)}
+function close(){if(done)return;done=true;fxStop();timers.forEach(clearTimeout);el.classList.remove('vis');setTimeout(function(){el.classList.remove('on');el.setAttribute('aria-hidden','true')},500)}
 function leave(){
  if(done)return;
  if(!can||rm){close();return}
@@ -501,7 +513,7 @@ function leave(){
 }
 function start(){
  el.classList.add('on');el.setAttribute('aria-hidden','false');
- void el.offsetWidth;el.classList.add('vis');
+ void el.offsetWidth;el.classList.add('vis');fxStart();
  var H=window.innerHeight;
  if(!can||rm){T(leave,10000);if(bar&&can)bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:10000,fill:'forwards'});return}
  paw.animate([{transform:'translateY(0)'},{transform:'translateY(0)'}],{duration:1,fill:'forwards'});
