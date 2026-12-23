@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Prévia – Pop-up Aniversário Kira</title>
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff6e8;min-height:100vh}
+.fake{padding:40px 20px;text-align:center;color:#5a2d82}
+.fake h1{margin:0 0 10px}.fake button{margin-top:16px;padding:12px 20px;border-radius:999px;border:0;background:#c2187a;color:#fff;font-weight:700;cursor:pointer}
+
+/* ===== POP-UP ANIVERSÁRIO (an-) ===== */
+#an{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;background:rgba(25,5,40,0);transition:background .6s ease}
+#an.on{display:flex}#an.dark{background:rgba(25,5,40,.72)}
+#anc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* vela grande que sobe */
+.an-vela{position:absolute;left:50%;bottom:-260px;width:34px;margin-left:-17px;z-index:2;transition:transform 1.6s cubic-bezier(.2,.8,.25,1),opacity .5s}
+.an-vela .corpo{width:34px;height:190px;border-radius:8px;background:repeating-linear-gradient(135deg,#ff5fa2 0 14px,#fff 14px 28px,#7fd3ff 28px 42px,#fff 42px 56px);box-shadow:inset -6px 0 0 rgba(0,0,0,.08)}
+.an-vela .pavio{width:3px;height:14px;background:#3a2a1a;margin:0 auto;border-radius:2px}
+.an-vela .chama{position:absolute;left:50%;top:-34px;width:18px;height:28px;margin-left:-9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 18%,#ffe066 30%,#ff9f1c 60%,rgba(255,80,0,0) 72%);animation:anFlick .12s infinite alternate;filter:drop-shadow(0 0 10px #ffb703)}
+@keyframes anFlick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+.an-vela.up{transform:translateY(calc(-50vh - 120px))}
+.an-vela.away{opacity:0;transform:translateY(calc(-50vh - 120px)) scale(.4)}
+/* card */
+.an-card{position:relative;z-index:4;width:min(88vw,420px);background:#fff;border-radius:22px;box-shadow:0 20px 70px rgba(0,0,0,.5);padding:18px 18px 16px;text-align:center;transform:scale(0) rotate(-8deg);opacity:0}
+.an-card.in{animation:anBox .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes anBox{0%{transform:scale(.2) rotate(-10deg);opacity:0}55%{transform:scale(1.08) rotate(3deg);opacity:1}75%{transform:scale(.96) rotate(-1deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.an-tampa{position:absolute;left:-6px;right:-6px;top:-10px;height:34px;border-radius:12px;background:linear-gradient(90deg,#c2187a,#ff5fa2);z-index:5;transform-origin:left bottom}
+.an-tampa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:#ffd54a}
+.an-card.in .an-tampa{animation:anLid .9s .35s ease-in forwards}
+@keyframes anLid{0%{transform:rotate(0)}40%{transform:rotate(-25deg) translateY(-10px)}100%{transform:rotate(-110deg) translate(-40px,-120px);opacity:0}}
+.an-bolo{position:absolute;left:50%;top:-58px;width:64px;margin-left:-32px;z-index:6}
+.an-bolo .b{height:34px;border-radius:10px 10px 6px 6px;background:linear-gradient(#ffd1e6 0 40%,#f7a8c8 40%);box-shadow:0 4px 0 #c2187a}
+.an-bolo .v{position:absolute;left:50%;top:-24px;width:6px;height:24px;margin-left:-3px;background:repeating-linear-gradient(0deg,#7fd3ff 0 5px,#fff 5px 10px);border-radius:2px}
+.an-bolo .c{position:absolute;left:50%;top:-38px;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffe066 35%,#ff9f1c 65%,rgba(255,80,0,0) 75%);animation:anFlick .1s infinite alternate}
+.an-arte{display:block;width:100%;aspect-ratio:4/5;border-radius:14px;margin-top:8px;background:linear-gradient(135deg,#ffe0f0,#fff3c4);display:flex;align-items:center;justify-content:center;color:#a0005e;font-weight:700;font-size:15px;border:2px dashed #f3a6c9;object-fit:cover}
+.an-t{margin:12px 0 10px;font:800 20px/1.2 system-ui,Arial,sans-serif;color:#5a2d82}
+.an-bts{display:flex;flex-direction:column;gap:8px}
+.an-wa{display:block;background:#25d366;color:#fff;text-decoration:none;font:800 17px/1 system-ui,Arial,sans-serif;padding:15px 18px;border-radius:999px;animation:anPulse 1.3s ease-in-out infinite}
+@keyframes anPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.6)}50%{transform:scale(1.05);box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+.an-kits{display:block;color:#c2187a;font-weight:700;text-decoration:none;padding:6px}
+.an-x{position:absolute;top:-14px;right:-14px;z-index:7;width:38px;height:38px;border-radius:50%;border:0;background:#5a2d82;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.an-bar{height:5px;border-radius:5px;background:#f1e6f7;overflow:hidden;margin-top:10px}
+.an-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c2187a,#ffb703);transform-origin:left;transform:scaleX(1)}
+.an-card.fly{transition:transform .7s cubic-bezier(.6,-.2,.7,1),opacity .7s;opacity:0}
+/* chip */
+#anchip{position:fixed;left:16px;bottom:16px;z-index:9980;display:none;background:linear-gradient(90deg,#c2187a,#ff5fa2);color:#fff;border:0;border-radius:999px;padding:12px 16px;font:800 15px/1 system-ui,Arial,sans-serif;box-shadow:0 8px 22px rgba(194,24,122,.45);cursor:pointer}
+#anchip.on{display:block;animation:anChip .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes anChip{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.an-vela{display:none}.an-card.in{animation:none;transform:none;opacity:1}.an-card.in .an-tampa{animation:none;display:none}.an-wa{animation:none}}
+</style></head>
+<body>
+<div class="fake"><h1>Prévia do pop-up de aniversário</h1><p>Página simulada do site da Kira.</p><button onclick="anOpen(true)">▶ Ver a animação de novo</button></div>
+
+<div id="an" role="dialog" aria-label="Aniversário do seu pet" aria-hidden="true">
+  <canvas id="anc"></canvas>
+  <div class="an-vela" id="anv"><div class="chama"></div><div class="pavio"></div><div class="corpo"></div></div>
+  <div class="an-card" id="ancard">
+    <div class="an-tampa"></div>
+    <div class="an-bolo"><div class="c"></div><div class="v"></div><div class="b"></div></div>
+    <button class="an-x" id="anx" type="button" aria-label="Fechar">&times;</button>
+    <div class="an-arte">[ Sua arte entra aqui ]</div>
+    <p class="an-t">O aniversário do seu pet merece uma festa! 🎂</p>
+    <div class="an-bts">
+      <a class="an-wa" href="https://wa.me/5516991295907?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20dos%20bolos%20e%20kits%20de%20anivers%C3%A1rio" target="_blank" rel="noopener">💬 Quero montar a festa</a>
+      <a class="an-kits" href="/#aniversario" id="ankits">Ver os kits →</a>
+    </div>
+    <div class="an-bar"><i id="anb"></i></div>
+  </div>
+</div>
+<button id="anchip" type="button">🎂 Aniversário</button>
+
+<script>
+(function(){
+var el=document.getElementById('an'),card=document.getElementById('ancard'),vela=document.getElementById('anv'),bar=document.getElementById('anb'),chip=document.getElementById('anchip'),cv=document.getElementById('anc'),cx=cv.getContext&&cv.getContext('2d');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,ps=[],raf=0,spark=false,timers=[],barAnim=null,open=false;
+function T(f,ms){timers.push(setTimeout(f,ms))}
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+var cols=['#ffd54a','#ffb703','#fff3a0','#ff5fa2','#7fd3ff','#b388ff','#ffffff'];
+function emit(x,y,n,power){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=(Math.random()*power)+1;ps.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,l:1,d:.012+Math.random()*.02,c:cols[(Math.random()*cols.length)|0],r:1+Math.random()*2.2})}}
+function wick(){var r=vela.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-20}}
+function loop(){if(!cx)return;cx.clearRect(0,0,cv.width,cv.height);
+ if(spark){var w=wick();emit(w.x,w.y,7,4.5)}
+ for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.vy+=.09;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){ps.splice(i,1);continue}
+  cx.globalAlpha=Math.max(p.l,0);cx.strokeStyle=p.c;cx.lineWidth=p.r;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);cx.stroke()}
+ cx.globalAlpha=1;if(open||ps.length)raf=requestAnimationFrame(loop)}
+function startBar(){if(bar.animate){barAnim=bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:10000,easing:'linear',fill:'forwards'})}}
+function close(fly){if(!open)return;open=false;timers.forEach(clearTimeout);timers=[];spark=false;if(barAnim)barAnim.cancel();
+ var finish=function(){el.classList.remove('on','dark');el.setAttribute('aria-hidden','true');card.className='an-card';card.style.transform='';vela.className='an-vela';chip.classList.add('on')};
+ if(fly&&!rm){var c=card.getBoundingClientRect(),h=chip.getBoundingClientRect();chip.classList.add('on');h=chip.getBoundingClientRect();chip.classList.remove('on');
+  var dx=(h.left+h.width/2)-(c.left+c.width/2),dy=(h.top+h.height/2)-(c.top+c.height/2);
+  card.classList.add('fly');card.style.transform='translate('+dx+'px,'+dy+'px) scale(.08) rotate(-20deg)';el.classList.remove('dark');setTimeout(finish,700)}
+ else finish()}
+window.anOpen=function(force){if(open)return;
+ try{if(!force){if(sessionStorage.getItem('kira_aniv'))return;sessionStorage.setItem('kira_aniv','1')}}catch(e){}
+ open=true;chip.classList.remove('on');size();el.classList.add('on');el.setAttribute('aria-hidden','false');ps=[];
+ if(rm){card.classList.add('in');startBar();T(function(){close(false)},10000);return}
+ requestAnimationFrame(function(){el.classList.add('dark')});cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+ T(function(){vela.classList.add('up')},350);                 // 1. vela sobe
+ T(function(){spark=true},1900);                             // 2. faíscas
+ T(function(){var w=wick();emit(w.x,w.y,140,9);spark=false;vela.classList.add('away');card.classList.add('in');startBar()},3600); // estouro + card
+ T(function(){close(true)},13600);                           // 10s depois, recolhe
+};
+document.getElementById('anx').onclick=function(){close(true)};
+el.addEventListener('click',function(e){if(e.target===el||e.target===cv)close(true)});
+document.getElementById('ankits').addEventListener('click',function(){close(false)});
+chip.onclick=function(){anOpen(true)};
+addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
+addEventListener('resize',size);
+setTimeout(function(){anOpen(false)},800);
+})();
+</script>
+</body></html>
