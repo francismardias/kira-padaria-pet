@@ -45,12 +45,12 @@
 #an{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;background:rgba(18,4,30,0);transition:background .7s ease}
 #an.on{display:flex}#an.dark{background:rgba(18,4,30,.78)}
 #anc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.an-st{position:absolute;left:50%;bottom:-62vh;height:58vh;max-height:460px;width:5px;margin-left:-2px;z-index:2;transition:transform 1.8s cubic-bezier(.2,.8,.25,1),opacity .5s}
+.an-st{position:absolute;left:50%;bottom:-50vh;height:46vh;width:5px;margin-left:-2px;z-index:2;transition:transform 1.8s cubic-bezier(.2,.8,.25,1),opacity .5s}
 .an-st .haste{position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:3px;background:linear-gradient(90deg,#5d5d63,#c8c8cf 45%,#55555b)}
 .an-st .queima{position:absolute;left:-1px;top:0;width:7px;height:42%;border-radius:4px;background:linear-gradient(#3a3a3e,#6b6b70)}
 .an-st .brasa{position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#fff2b0 38%,rgba(255,190,70,.7) 55%,rgba(255,140,0,0) 72%);filter:blur(.4px);animation:anGlow .09s infinite alternate}
 @keyframes anGlow{from{transform:scale(.85);opacity:.85}to{transform:scale(1.15);opacity:1}}
-.an-st.up{transform:translateY(calc(-50vh - 48vh))}
+.an-st.up{transform:translateY(-54vh)}
 .an-st.away{opacity:0}
 .an-card{position:relative;z-index:4;width:min(92vw,calc((100vh - 150px)*.8));transform:scale(0);opacity:0}
 @media(min-width:761px){.an-card{width:min(90vw,980px,calc((100vh - 170px)*1.777))}}
@@ -497,7 +497,7 @@ upd();
 <div class="an-tampa"></div>
 <div class="an-bolo"><div class="c"></div><div class="v"></div><div class="b"></div></div>
 <button class="an-x" id="anx" type="button" aria-label="Fechar">&times;</button>
-<div class="an-arte"><picture><source media="(max-width:760px)" srcset="assets/aniv-pop-v.jpg" width="1122" height="1402"><img src="assets/aniv-pop-h.jpg" width="1672" height="941" alt="O aniversário do seu pet merece ser inesquecível! Bolos e cupcakes personalizados. Faça sua encomenda."></picture>
+<div class="an-arte"><picture><source media="(max-width:760px)" srcset="assets/aniv-pop-v.jpg?v=2" width="1122" height="1402"><img src="assets/aniv-pop-h.jpg?v=2" width="1672" height="941" alt="O aniversário do seu pet merece ser inesquecível! Bolos e cupcakes personalizados. Faça sua encomenda."></picture>
 <a class="an-hot m an-wa" href="https://wa.me/5516991295907?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20dos%20bolos%20e%20kits%20de%20anivers%C3%A1rio" target="_blank" rel="noopener" aria-label="Faça sua encomenda pelo WhatsApp"></a>
 <a class="an-hot d an-wa" href="https://wa.me/5516991295907?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20dos%20bolos%20e%20kits%20de%20anivers%C3%A1rio" target="_blank" rel="noopener" aria-label="Faça sua encomenda pelo WhatsApp"></a></div>
 <div class="an-pe"><div class="an-bar"><i id="anb"></i></div><a class="an-kits" id="ankits" href="#aniversario">Ver os kits →</a></div>
