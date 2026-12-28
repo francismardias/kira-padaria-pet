@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script id="img-retry">document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var n=+(t.dataset.rt||0);if(n>=3)return;t.dataset.rt=n+1;setTimeout(function(){var q="?rt="+Date.now(),p=t.parentNode;if(p&&p.tagName==="PICTURE"){[].forEach.call(p.querySelectorAll("source"),function(s){s.srcset=s.srcset.split("?")[0]+q})}t.src=(t.getAttribute("src")||"").split("?")[0]+q},1200*(n+1))},true);</script>
 <meta name="facebook-domain-verification" content="on2n8vmrb44qpk5mzm227wz3nzth4m" />
 
 <meta charset="utf-8">
