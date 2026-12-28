@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Prévia – Transições entre seções | Kira Padaria Pet</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+body{margin:0;background:#fff;font-family:system-ui,Arial,sans-serif}
+.topo{position:sticky;top:0;z-index:5;background:#5B2A86;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:14px}
+.topo small{display:block;font-weight:500;opacity:.85}
+.sec{max-width:1600px;margin:0 auto}
+.sec img{display:block;width:100%;height:auto}
+
+/* 1. Surgir suave ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
+.rv.in{opacity:1;transform:none}
+
+/* 3. Trilha de patinhas na divisa */
+.trilha{position:relative;height:74px;max-width:1600px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#fffaf0,#fff3e0)}
+.trilha .pata{position:absolute;width:30px;height:30px;opacity:0;transform:scale(.3) rotate(90deg)}
+.trilha .pata svg{width:100%;height:100%;display:block}
+.trilha.in .pata{animation:pisar .5s cubic-bezier(.3,1.6,.5,1) forwards,sumir 1.2s ease 2.6s forwards}
+@keyframes pisar{to{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes sumir{to{opacity:.28}}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.trilha .pata{opacity:.28;transform:rotate(90deg);animation:none!important}}
+</style></head>
+<body>
+<div class="topo">Prévia: as seções surgem suaves ao rolar + trilha de patinhas na passagem<small>Role a página devagar para ver o efeito. Esta página é só um teste e não aparece no Google.</small></div>
+
+<div class="sec rv"><picture><source media="(max-width:760px)" srcset="assets/m-01-v2.jpg"><img src="assets/01-capa-v2.jpg" alt=""></picture></div>
+<div class="trilha"></div>
+<div class="sec rv"><img src="assets/02-video-bg.jpg" alt="" loading="lazy"></div>
+<div class="trilha"></div>
+<div class="sec rv"><img src="assets/03-petiscos-bg.jpg" alt="" loading="lazy"></div>
+<div class="trilha"></div>
+<div class="sec rv"><picture><source media="(max-width:760px)" srcset="assets/m-04-v2.jpg"><img src="assets/04-festa-v2.jpg" alt="" loading="lazy"></picture></div>
+<div class="trilha"></div>
+<div class="sec rv"><picture><source media="(max-width:760px)" srcset="assets/m-05-kits-v2.jpg"><img src="assets/05-kits-v2.jpg" alt="" loading="lazy"></picture></div>
+<div class="trilha"></div>
+<div class="sec rv"><img src="assets/06-historia-bg.jpg" alt="" loading="lazy"></div>
+<div class="trilha"></div>
+<div class="sec rv"><img src="assets/08-contato-bg.jpg" alt="" loading="lazy"></div>
+
+<script>
+(function(){
+var cores=['#c2187a','#5B2A86','#f0b400'];
+var paw=function(c){return '<svg viewBox="0 0 64 64"><g fill="'+c+'"><ellipse cx="32" cy="43" rx="15" ry="12.5"/><ellipse cx="14" cy="27" rx="6.5" ry="8.5" transform="rotate(-20 14 27)"/><ellipse cx="25" cy="15" rx="6.5" ry="9"/><ellipse cx="39" cy="15" rx="6.5" ry="9"/><ellipse cx="50" cy="27" rx="6.5" ry="8.5" transform="rotate(20 50 27)"/></g></svg>'};
+[].forEach.call(document.querySelectorAll('.trilha'),function(t,k){
+  var n=window.innerWidth<760?7:12,h='';
+  for(var i=0;i<n;i++){var x=4+i*(92/(n-1)),y=i%2?40:10;h+='<span class="pata" style="left:'+x+'%;top:'+y+'px;animation-delay:'+(i*0.16)+'s,'+(2.6+i*0.16)+'s">'+paw(cores[(i+k)%3])+'</span>'}
+  t.innerHTML=h;
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+[].forEach.call(document.querySelectorAll('.rv,.trilha'),function(el){io.observe(el)});
+})();
+</script>
+</body></html>
